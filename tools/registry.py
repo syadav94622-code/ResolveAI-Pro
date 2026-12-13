@@ -1,3 +1,5 @@
+from tools.product_tools import get_product_tools, product_enabled
+
 
 from core import database as db
 
@@ -80,6 +82,15 @@ def finish_analysis(issue_id, summary):
 
     if issue is None:
         raise ValueError("Issue not found")
+
+    if (
+        issue["classification"] in {"feature", "enhancement"}
+        and product_enabled(issue_id)
+    ):
+        raise PermissionError(
+            "Product workflow active. Use draft_prd "
+            "or ask_user instead."
+        )
 
     if issue["classification"] == "unknown":
         raise ValueError(
@@ -228,6 +239,8 @@ def build_registry(issue_id):
                 )
             )
         })
+
+    registry.update(get_product_tools(issue_id))
 
     return registry
 

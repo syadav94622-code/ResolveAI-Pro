@@ -1,4 +1,3 @@
-
 import os
 import json
 import time
@@ -30,7 +29,10 @@ def update_status(issue_id, status):
         "paused",
         "blocked",
         "awaiting_review",
-        "escalated"
+        "escalated",
+        "prd_ready",
+        "stakeholder_review",
+        "prd_approved"
     }
 
     if status not in allowed:
@@ -240,6 +242,18 @@ def run_agent(issue_id, client=None, trace=False):
                             "Do not use finish_analysis "
                             "to complete an active repair. "
                             "Never modify the original application. "
+                        )
+
+                    elif "draft_prd" in available_tools:
+
+                        workflow_instruction = (
+                            "Product workflow is active. "
+                            "Retrieve previous PRD context. "
+                            "Use ask_user for essential missing "
+                            "requirements. Use draft_prd when "
+                            "requirements are sufficiently clear. "
+                            "Preserve previous agreements. "
+                            "Never approve your own PRD. "
                         )
 
                     else:

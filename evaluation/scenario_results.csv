@@ -1,0 +1,6 @@
+scenario_id,scenario,issue_id,status,checks_passed,checks_total,failed_checks,error
+S01,Incorrect collection dashboard,ISS-C837E6E6A180,PASS,6,6,,
+S02,Vague AI productivity requirement,ISS-D6B6C6819245,PASS,7,7,,
+S03,Intentional compliance restriction,ISS-A90AF1B6DB28,PASS,4,4,,
+S04,Conflicting stakeholder requirements,ISS-D6B6C6819245,PASS,7,7,,
+S05,Failed repair and escalation,ISS-D01227AE48DC,PASS,6,6,,

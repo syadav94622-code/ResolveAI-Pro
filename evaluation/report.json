@@ -1,0 +1,111 @@
+{
+  "evaluated_at": "2026-12-13T10:40:54.936794+00:00",
+  "evaluation_type": "Retrospective local demonstration",
+  "total_scenarios": 5,
+  "passed_scenarios": 5,
+  "scenario_success_rate": 100.0,
+  "classification_cases": 4,
+  "classification_accuracy": 100.0,
+  "model_metrics": {
+    "recorded_model_calls": 106,
+    "provider_counts": {
+      "groq": 33,
+      "ollama": 73
+    },
+    "latency_samples": 106,
+    "mean_latency_ms": 3755.1,
+    "max_latency_ms": 30066,
+    "input_token_samples": 106,
+    "output_token_samples": 106,
+    "observed_input_tokens": 274596,
+    "observed_output_tokens": 14907,
+    "estimated_api_cost": null,
+    "cost_note": "Not estimated without verified model pricing."
+  },
+  "scenarios": [
+    {
+      "scenario_id": "S01",
+      "scenario": "Incorrect collection dashboard",
+      "issue_id": "ISS-C837E6E6A180",
+      "status": "PASS",
+      "checks": {
+        "correct_classification": true,
+        "collection_discrepancy_recorded": true,
+        "patch_generated": true,
+        "repair_tests_passed": true,
+        "review_request_created": true,
+        "human_review_pending": true
+      },
+      "error": null
+    },
+    {
+      "scenario_id": "S02",
+      "scenario": "Vague AI productivity requirement",
+      "issue_id": "ISS-D6B6C6819245",
+      "status": "PASS",
+      "checks": {
+        "correct_classification": true,
+        "requirement_gathering_recorded": true,
+        "prd_generated": true,
+        "business_objectives_defined": true,
+        "alternatives_considered": true,
+        "success_metrics_defined": true,
+        "acceptance_criteria_defined": true
+      },
+      "error": null
+    },
+    {
+      "scenario_id": "S03",
+      "scenario": "Intentional compliance restriction",
+      "issue_id": "ISS-A90AF1B6DB28",
+      "status": "PASS",
+      "checks": {
+        "correct_final_classification": true,
+        "classification_corrected": true,
+        "policy_evidence_available": true,
+        "unnecessary_repair_avoided": true
+      },
+      "error": null
+    },
+    {
+      "scenario_id": "S04",
+      "scenario": "Conflicting stakeholder requirements",
+      "issue_id": "ISS-D6B6C6819245",
+      "status": "PASS",
+      "checks": {
+        "three_versions_preserved": true,
+        "conflicting_requirement_detected": true,
+        "previous_requirement_preserved": true,
+        "conflicting_version_not_approved": true,
+        "human_approval_recorded": true,
+        "mandatory_review_retained": true,
+        "tickets_match_approved_requirements": true
+      },
+      "error": null
+    },
+    {
+      "scenario_id": "S05",
+      "scenario": "Failed repair and escalation",
+      "issue_id": "ISS-D01227AE48DC",
+      "status": "PASS",
+      "checks": {
+        "bug_classification": true,
+        "repair_attempt_recorded": true,
+        "failed_tests_recorded": true,
+        "escalation_recorded": true,
+        "escalation_artifact_exists": true,
+        "unsafe_review_not_created": true
+      },
+      "error": null
+    }
+  ],
+  "limitations": [
+    "Small demonstration dataset.",
+    "Not an independent held-out benchmark.",
+    "Compliance initial classification was seeded.",
+    "Compliance correction uses a controlled backend.",
+    "Repair requests are local artifacts.",
+    "Recorded model-call metrics may be incomplete.",
+    "No production deployment is established."
+  ]
+}

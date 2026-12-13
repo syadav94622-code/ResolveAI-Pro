@@ -73,3 +73,19 @@ class QuestionArguments(StrictArguments):
 
 class ConclusionArguments(StrictArguments):
     summary: str
+
+class PatchArguments(StrictArguments):
+
+    old_expression: str
+    new_expression: str
+    reasoning: str
+
+
+class ReviewArguments(StrictArguments):
+
+    summary: str
+
+
+class EscalationArguments(StrictArguments):
+
+    reason: str

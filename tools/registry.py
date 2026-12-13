@@ -10,7 +10,10 @@ from core.schemas import (
     SourceArguments,
     DialerArguments,
     QuestionArguments,
-    ConclusionArguments
+    ConclusionArguments,
+    PatchArguments,
+    ReviewArguments,
+    EscalationArguments
 )
 
 from tools.investigation_tools import (
@@ -24,6 +27,15 @@ from tools.investigation_tools import (
 from tools.knowledge_tools import (
     search_knowledge,
     find_duplicates
+)
+
+from tools.engineering_tools import (
+    workspace_exists,
+    inspect_repair,
+    apply_patch,
+    run_repair_tests,
+    create_review_request,
+    escalate_repair
 )
 
 
@@ -40,7 +52,6 @@ def update_classification(
     }
 
     if not set(evidence_ids).issubset(available_ids):
-
         raise ValueError(
             "Classification references unknown evidence"
         )
@@ -72,9 +83,16 @@ def finish_analysis(issue_id, summary):
 
     if issue["classification"] == "unknown":
         raise ValueError(
-            "Classification has not been persisted. "
-            "Use update_classification before "
-            "finishing the analysis."
+            "Persist classification before completion"
+        )
+
+    if (
+        issue["classification"] == "bug"
+        and workspace_exists(issue_id)
+    ):
+        raise ValueError(
+            "Repair mode is active. Use repair tools "
+            "and submit a review or escalate."
         )
 
     return {
@@ -86,7 +104,7 @@ def finish_analysis(issue_id, summary):
 
 def build_registry(issue_id):
 
-    return {
+    registry = {
 
         "search_knowledge": (
             "Search organisation policies and knowledge.",
@@ -113,25 +131,25 @@ def build_registry(issue_id):
         ),
 
         "read_source_code": (
-            "Read an authorised application source file.",
+            "Read original application source code.",
             SourceArguments,
             read_source_code
         ),
 
         "read_logs": (
-            "Read recent real application logs.",
+            "Read actual application logs.",
             EmptyArguments,
             read_logs
         ),
 
         "check_dialer": (
-            "Check calling permissions at a local time.",
+            "Check calling permissions.",
             DialerArguments,
             check_dialer
         ),
 
         "update_classification": (
-            "Record or revise the issue classification.",
+            "Record or revise classification.",
             ClassificationArguments,
             lambda **args: update_classification(
                 issue_id, **args
@@ -139,7 +157,7 @@ def build_registry(issue_id):
         ),
 
         "ask_user": (
-            "Pause and request genuinely missing information.",
+            "Request genuinely missing information.",
             QuestionArguments,
             lambda question: {
                 "stop": True,
@@ -149,13 +167,69 @@ def build_registry(issue_id):
         ),
 
         "finish_analysis": (
-            "Conclude analysis after persisting classification.",
+            "Conclude investigation after classification.",
             ConclusionArguments,
             lambda summary: finish_analysis(
                 issue_id, summary
             )
         )
     }
+
+    issue = db.get_issue(issue_id)
+
+    if (
+        issue
+        and issue["classification"] == "bug"
+        and workspace_exists(issue_id)
+    ):
+
+        registry.update({
+
+            "inspect_repair": (
+                "Inspect current repair workspace code, "
+                "patch diff, test results and attempts.",
+                EmptyArguments,
+                lambda: inspect_repair(issue_id)
+            ),
+
+            "apply_patch": (
+                "Replace exactly one transaction status "
+                "comparison in the repair workspace. "
+                "Provide old expression, new expression "
+                "and evidence-based reasoning.",
+                PatchArguments,
+                lambda **args: apply_patch(
+                    issue_id, **args
+                )
+            ),
+
+            "run_repair_tests": (
+                "Run actual regression tests against "
+                "the current repair workspace.",
+                EmptyArguments,
+                lambda: run_repair_tests(issue_id)
+            ),
+
+            "create_review_request": (
+                "Create a local human-review request "
+                "after a patch passes all tests.",
+                ReviewArguments,
+                lambda summary: create_review_request(
+                    issue_id, summary
+                )
+            ),
+
+            "escalate_repair": (
+                "Escalate unsuccessful repair with "
+                "test failures and investigation evidence.",
+                EscalationArguments,
+                lambda reason: escalate_repair(
+                    issue_id, reason
+                )
+            )
+        })
+
+    return registry
 
 
 def get_tool_definitions(issue_id):

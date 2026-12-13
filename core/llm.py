@@ -240,6 +240,7 @@ def call_model(session, instructions, inputs, tools):
         model=get_model(session.provider)
     )
 
+
 def is_recoverable(error):
 
     if isinstance(error, APIConnectionError):
@@ -247,12 +248,40 @@ def is_recoverable(error):
 
     if isinstance(error, APIStatusError):
 
-        return (
-            error.status_code in {408, 429}
-            or error.status_code >= 500
-        )
+        status = error.status_code
+
+        if status in {408, 429} or status >= 500:
+            return True
+
+        if status == 400:
+
+            body = getattr(error, "body", None)
+
+            if not isinstance(body, dict):
+                body = {}
+
+            details = body.get("error", body)
+
+            if not isinstance(details, dict):
+                details = {}
+
+            code = (
+                details.get("code")
+                or getattr(error, "code", "")
+                or ""
+            )
+
+            if code in {
+                "tool_use_failed",
+                "tool_call_validation_failed"
+            }:
+                return True
+
+            if details.get("failed_generation"):
+                return True
 
     return False
+
 
 def generate_response(
     client,

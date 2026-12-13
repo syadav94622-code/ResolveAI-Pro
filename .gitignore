@@ -1,0 +1,12 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.log
+workspaces/
+.streamlit/secrets.tomlproblem.txt

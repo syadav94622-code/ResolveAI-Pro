@@ -26,4 +26,33 @@ accountability and auditable decisions.
 ## Decision 004: Isolated test database
 
 Reason:
-Automated tests must not modify real issue data.
+Automated tests must not modify real issue data.## Decision 005: Separate Business Sandbox
+
+Alternative: Connect to real production systems.
+
+Reason:
+A sandbox provides reproducible and authorised
+investigation without risking production data.
+
+## Decision 006: Separate Business Database
+
+Reason:
+Separate application data from agent memory.
+
+## Decision 007: Reproducible Collection Bug
+
+Reason:
+Demonstrate actual root cause investigation,
+code patching and regression testing.
+
+## Decision 008: Policy-Driven Dialer
+
+Reason:
+Demonstrate that reported problems are not
+always software defects.
+
+## Decision 009: Real Automated Tests
+
+Reason:
+The agent must validate fixes using executable
+tests rather than relying on LLM assertions.

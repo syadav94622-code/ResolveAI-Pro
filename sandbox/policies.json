@@ -1,0 +1,27 @@
+
+{
+    "organisation": "ResolveAI Demo Company",
+    "policies": [
+        {
+            "id": "COLLECTION-001",
+            "version": 1,
+            "status": "active",
+            "owner": "Finance Team",
+            "title": "Collection Reporting Policy",
+            "description": "Only successfully settled transactions are included in total collections.",
+            "allowed_transaction_status": "SUCCESS"
+        },
+        {
+            "id": "CALL-001",
+            "version": 1,
+            "status": "active",
+            "owner": "Compliance Team",
+            "title": "Outbound Calling Policy",
+            "description": "Outbound collection calls are prohibited from 7 PM onward.",
+            "cutoff_time": "19:00",
+            "timezone": "Asia/Kolkata",
+            "requires_approval": true,
+            "approval_role": "compliance"
+        }
+    ]
+}

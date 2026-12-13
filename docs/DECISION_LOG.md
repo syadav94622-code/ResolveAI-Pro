@@ -56,3 +56,30 @@ always software defects.
 Reason:
 The agent must validate fixes using executable
 tests rather than relying on LLM assertions.
+## Decision: Dual LLM Provider Architecture
+
+Primary Provider:
+Groq with GPT-OSS 20B.
+
+Fallback Provider:
+Ollama with Llama 3.1 8B.
+
+Rejected Approach:
+Paid OpenAI-only integration.
+
+Reason:
+API credits were unavailable. Groq offers
+limited free-tier inference, while Ollama
+provides local inference without API charges.
+
+Benefits:
+- Reduced provider dependency.
+- Improved failure recovery.
+- Cost-aware inference.
+- Common tool-calling interface.
+
+Trade-offs:
+- Different reasoning quality between models.
+- Local inference depends on hardware.
+- Cloud API quotas may interrupt execution.
+- Cloud inference requires authorised data sharing.

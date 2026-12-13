@@ -12,3 +12,5 @@ workspaces/
 .streamlit/secrets.tomlproblem.txt
 
 problem.txt
+
+reset_password.py

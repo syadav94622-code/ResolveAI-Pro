@@ -1,79 +1,163 @@
 ﻿# ResolveAI Pro
 
-### Autonomous AI Product & Engineering Agent
+## Autonomous AI Product & Engineering Agent
 
-ResolveAI Pro is a hybrid AI platform that investigates
-business issues, proposes controlled software repairs,
-generates product requirements and maintains human oversight.
+ResolveAI Pro is an intelligent platform that autonomously investigates business issues, proposes software fixes, generates product requirements, and manages engineering workflows with human oversight.
 
 ## Key Features
 
-- Intelligent issue classification and investigation
-- Hybrid Groq and Ollama LLM architecture
-- Autonomous sandbox repair and automated testing
-- Versioned PRDs and stakeholder conflict detection
-- Human approval and engineering ticket generation
-- Authentication and role-based access control
-- Issue ownership, blockers and follow-up tracking
-- Verified historical memory and audit logs
+- Autonomous issue investigation and classification
+- Hybrid LLM architecture using Groq and Ollama
+- Read-only technical investigation tools
+- Automated sandbox code repair and regression testing
+- Versioned Product Requirements Documents (PRDs)
+- Stakeholder conflict detection
+- Authenticated human approval
+- Automated engineering ticket generation
+- Role-Based Access Control (RBAC)
+- Issue ownership and blocker tracking
+- Historical memory and audit logs
 - Interactive Streamlit dashboard
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[User] --> B[Streamlit Dashboard]
+    B --> C[Authentication and RBAC]
+    C --> D[AI Agent Orchestrator]
+    D --> E[Groq]
+    D --> F[Ollama]
+    D --> G[Tool Registry]
+    G --> H[Business Sandbox]
+    G --> I[Engineering Agent]
+    G --> J[Product Manager Agent]
+    I --> K[Testing and Review]
+    J --> L[Human Approval]
+    L --> M[Engineering Tickets]
+    D --> N[(SQLite Database)]
+    N --> O[Historical Memory]
+    N --> P[Evaluation Framework]
+```
 
 ## Technology Stack
 
-Python, Streamlit, FastAPI, SQLite, Pydantic,
-Groq, Ollama, Pytest and Git.
+| Component | Technology |
+|---|---|
+| Frontend | Streamlit |
+| Backend | Python and FastAPI |
+| Database | SQLite |
+| Cloud LLM | Groq GPT-OSS 20B |
+| Local LLM | Ollama Llama 3.1 8B |
+| Validation | Pydantic |
+| Testing | Pytest |
+| Version Control | Git and GitHub |
 
 ## Evaluation Results
 
-| Metric | Result |
+| Metric | Observed Result |
 |---|---:|
-| Automated tests | 41/41 passed |
-| Mandatory demonstration scenarios | 5/5 passed |
-| Demonstration classification accuracy | 100% |
-| Recorded LLM calls | 106 |
-| Mean model-call latency | 3.76 seconds |
-| Generated engineering tickets | 13 |
+| Automated Tests | 41/41 Passed |
+| Mandatory Scenarios | 5/5 Passed |
+| Demonstration Classification Accuracy | 100% |
+| Recorded LLM Calls | 106 |
+| Average Model Latency | 3.76 seconds |
+| Maximum Model Latency | 30.07 seconds |
+| Input Tokens | 274,596 |
+| Output Tokens | 14,907 |
+| PRD Versions | 3 |
+| Generated Engineering Tickets | 13 |
 
-## Installation
+## Mandatory Scenario Evaluation
 
-1. Clone this repository.
-2. Create and activate a Python virtual environment.
-3. Install dependencies:
+| Scenario | Result |
+|---|---|
+| Incorrect collection dashboard | PASS |
+| Vague AI productivity requirement | PASS |
+| Intentional compliance restriction | PASS |
+| Conflicting stakeholder requirements | PASS |
+| Failed repair and escalation | PASS |
 
-       pip install -r requirements.txt
+## Installation and Setup
 
-4. Configure the local .env file using .env.example.
-5. Configure Groq credentials or the local Ollama model.
-6. Create an administrator:
+Clone the repository:
 
-       python governance_demo.py --bootstrap
+```bash
+git clone https://github.com/syadav94622-code/ResolveAI-Pro.git
+cd ResolveAI-Pro
+```
 
-7. Launch the application on Windows:
+Create a virtual environment on Windows:
 
-       powershell -ExecutionPolicy Bypass -File .\start_local.ps1
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-8. Open http://localhost:8501.
+Configure the local environment using `.env.example`.
 
-## Testing
+For local model inference, install Ollama and run:
 
-    python -m pytest tests/ -q
+```bash
+ollama pull llama3.1:8b
+```
+
+Create the administrator account:
+
+```bash
+python governance_demo.py --bootstrap
+```
+
+Launch the application:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\start_local.ps1
+```
+
+Open http://localhost:8501 in your browser.
+
+## Running Tests
+
+```bash
+python -m pytest tests/ -q
+```
+
+## User Roles
+
+- Administrator
+- Product Manager
+- Engineer
+- Stakeholder
 
 ## Documentation
 
 - [System Architecture](docs/ARCHITECTURE_AND_SETUP.md)
 - [Decision Log](docs/DECISION_LOG.md)
 - [Evaluation Results](docs/EVALUATION_RESULTS.md)
-- [Measured Evaluation Report](evaluation/report.json)
+- [Evaluation Report](evaluation/report.json)
+- [Scenario Results](evaluation/scenario_results.csv)
+
+## Security and Human Oversight
+
+- Salted PBKDF2 password hashing
+- Expiring authentication sessions
+- Backend role permission checks
+- Structured tool validation
+- Restricted sandbox repairs
+- Human approval before ticket generation
+- No automatic production deployment
 
 ## Limitations
 
-This is a local demonstration prototype using synthetic
-business data. Evaluation results are retrospective and
-are not an independent held-out benchmark.
+The application is a local prototype using synthetic business data.
 
-A fresh installation requires new demonstration records
-before the retrospective evaluation can be rerun.
+Evaluation results are retrospective measurements of selected demonstration scenarios, not an independent held-out benchmark.
 
-Repairs generate local review artifacts. Production
-deployment, continuous scheduling and enterprise security
-hardening remain future work.
+Compliance reclassification uses a controlled backend workflow. Engineering repairs generate local review artifacts rather than automatically publishing GitHub pull requests.
+
+Follow-up detection is scan-based. Production deployment and enterprise security hardening remain future improvements.
+
+## Project Objective
+
+Reduce manual investigation effort, improve engineering productivity, preserve organizational knowledge, and enable responsible AI-assisted product and engineering management.

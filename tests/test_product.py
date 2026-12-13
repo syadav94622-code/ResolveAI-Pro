@@ -1,3 +1,5 @@
+from core import governance as gov
+
 import pytest
 
 from core import database as db
@@ -31,6 +33,25 @@ def product_issue(tmp_path, monkeypatch):
     )
 
     product.prepare_product(issue_id)
+
+    gov.bootstrap_admin(
+        "test_admin", "TestPassword123!"
+    )
+
+    token = gov.login(
+        "test_admin", "TestPassword123!"
+    )
+
+    gov.create_user(
+        token,
+        "product_owner",
+        "TestPassword123!",
+        "product_manager"
+    )
+
+    gov.logout(token)
+
+
 
     return issue_id
 
@@ -146,7 +167,7 @@ def test_human_approval_generates_tickets(product_issue):
 
     assert product.get_tickets(product_issue) == []
 
-    result = product.approve_prd(
+    result = approve_as_test_owner(
         product_issue,
         1,
         "product_owner"
@@ -177,7 +198,7 @@ def test_conflict_requires_resolution(product_issue):
 
     with pytest.raises(PermissionError):
 
-        product.approve_prd(
+        approve_as_test_owner(
             product_issue,
             2,
             "product_owner"
@@ -185,7 +206,7 @@ def test_conflict_requires_resolution(product_issue):
 
     assert product.get_tickets(product_issue) == []
 
-    result = product.approve_prd(
+    result = approve_as_test_owner(
         product_issue,
         2,
         "product_owner",
@@ -209,7 +230,7 @@ def test_stale_prd_cannot_be_approved(product_issue):
 
     with pytest.raises(PermissionError):
 
-        product.approve_prd(
+        approve_as_test_owner(
             product_issue,
             1,
             "product_owner"
@@ -228,3 +249,26 @@ def test_ai_cannot_access_approval_tool(product_issue):
     assert "get_product_context" in names
 
     assert "approve_prd" not in names
+
+
+def approve_as_test_owner(
+    issue_id, version, approved_by, resolution=""
+):
+
+    token = gov.login(
+        approved_by, "TestPassword123!"
+    )
+
+    try:
+
+        return product.approve_prd(
+            issue_id,
+            version,
+            approved_by,
+            resolution,
+            session_token=token
+        )
+
+    finally:
+
+        gov.logout(token)

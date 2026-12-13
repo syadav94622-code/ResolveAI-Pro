@@ -1,3 +1,5 @@
+from core.governance import search_lessons
+
 from tools.product_tools import get_product_tools, product_enabled
 
 
@@ -241,6 +243,13 @@ def build_registry(issue_id):
         })
 
     registry.update(get_product_tools(issue_id))
+
+    registry["search_verified_memory"] = (
+        "Search verified shared lessons from previous "
+        "investigations and human corrections.",
+        SearchArguments,
+        search_lessons
+    )
 
     return registry
 

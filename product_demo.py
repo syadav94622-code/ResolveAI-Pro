@@ -1,3 +1,6 @@
+from getpass import getpass
+from core import governance as gov
+
 import json
 
 from core import database as db
@@ -18,6 +21,31 @@ def show(data):
         indent=2,
         ensure_ascii=False
     ))
+
+
+
+def approve_authenticated(
+    issue_id, version, approver, resolution
+):
+
+    token = gov.login(
+        approver,
+        getpass("Approver password: ")
+    )
+
+    try:
+
+        return approve_prd(
+            issue_id,
+            version,
+            approver,
+            resolution,
+            session_token=token
+        )
+
+    finally:
+
+        gov.logout(token)
 
 
 def main():
@@ -119,7 +147,7 @@ def main():
             version = latest["version"]
 
             approver = input(
-                "\nApprover name: "
+                "\nApprover username: "
             ).strip()
 
             resolution = input(
@@ -137,7 +165,7 @@ def main():
 
             try:
 
-                show(approve_prd(
+                show(approve_authenticated(
                     issue_id,
                     version,
                     approver,

@@ -1,3 +1,4 @@
+from core import governance as gov
 import json
 
 from pydantic import Field
@@ -403,8 +404,17 @@ def approve_prd(
     issue_id,
     version,
     approved_by,
-    resolution=""
+    resolution="",
+    *,
+    session_token=None
 ):
+
+    actor = gov.require_permission(session_token, "approve_prd")
+
+    if approved_by != actor["username"]:
+        raise PermissionError(
+            "Approver identity must match authenticated user"
+        )
 
     require_product_session(issue_id)
 
